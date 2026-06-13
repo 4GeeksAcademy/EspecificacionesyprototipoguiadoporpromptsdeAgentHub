@@ -321,16 +321,21 @@ function closeModal() {
 }
 
 function renderSidebarButtons() {
+  const isDark = html.classList.contains("dark");
   sectionNav.querySelectorAll(".view-btn").forEach((btn) => {
     const view = btn.dataset.view;
     btn.textContent = sectionLabels[view];
 
     if (view === activeView) {
       btn.classList.add("bg-sky-500", "text-slate-950", "shadow-panel");
-      btn.classList.remove("text-slate-300", "hover:bg-[#14264a]");
+      btn.classList.remove("text-slate-300", "text-slate-700", "hover:bg-[#14264a]", "hover:bg-slate-100");
     } else {
       btn.classList.remove("bg-sky-500", "text-slate-950", "shadow-panel");
-      btn.classList.add("text-slate-300", "hover:bg-[#14264a]");
+      if (isDark) {
+        btn.classList.add("text-slate-300", "hover:bg-[#14264a]");
+      } else {
+        btn.classList.add("text-slate-700", "hover:bg-slate-100");
+      }
     }
   });
 }
@@ -347,53 +352,53 @@ function renderDashboard() {
   ];
 
   document.getElementById("view-dashboard").innerHTML = `
-    <section class="overflow-hidden rounded-2xl border border-[#24365b] bg-[#0b1631] p-4 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.9)]">
-      <div class="mb-4 border-b border-[#22345a] pb-3">
-        <h3 class="text-xl font-semibold text-slate-100">Command Dashboard</h3>
-        <p class="mt-1 text-xs text-slate-400">Real-time heuristics and deployment metrics for the AgentHub ecosystem</p>
+    <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.25)] dark:border-[#24365b] dark:bg-[#0b1631] dark:shadow-[0_20px_60px_-35px_rgba(15,23,42,0.9)]">
+      <div class="mb-4 border-b border-slate-200 pb-3 dark:border-[#22345a]">
+        <h3 class="text-xl font-semibold text-slate-900 dark:text-slate-100">Command Dashboard</h3>
+        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Real-time heuristics and deployment metrics for the AgentHub ecosystem</p>
       </div>
 
       <div class="grid gap-3 sm:grid-cols-2">
         ${cards
           .map(
             (card) => `
-            <article class="rounded-lg border border-[#24365b] bg-[#101d3c] p-4 transition hover:-translate-y-0.5">
+            <article class="rounded-lg border border-slate-200 bg-slate-50 p-4 transition hover:-translate-y-0.5 dark:border-[#24365b] dark:bg-[#101d3c]">
               <div class="mb-2 flex items-center justify-between">
                 <span class="rounded-md px-2 py-0.5 text-[11px] font-bold ${card.chip} ${card.accent}">${card.icon}</span>
                 <span class="text-[10px] font-semibold uppercase tracking-[0.16em] ${card.accent}">${card.delta}</span>
               </div>
-              <p class="text-[11px] uppercase tracking-[0.16em] text-slate-400">${card.label}</p>
-              <p class="mt-1 text-2xl font-bold text-slate-100">${card.value}</p>
+              <p class="text-[11px] uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">${card.label}</p>
+              <p class="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-100">${card.value}</p>
             </article>
           `,
           )
           .join("")}
       </div>
 
-      <section class="mt-4 rounded-lg border border-[#24365b] bg-[#101d3c] p-4">
+      <section class="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-[#24365b] dark:bg-[#101d3c]">
         <div class="mb-3 flex items-center justify-between">
-          <h4 class="text-sm font-semibold text-slate-100">Weekly Activity</h4>
+          <h4 class="text-sm font-semibold text-slate-900 dark:text-slate-100">Weekly Activity</h4>
           <div class="flex gap-1 text-[10px]">
-            <span class="rounded bg-[#1c2b4d] px-2 py-1 text-slate-300">D</span>
+            <span class="rounded bg-slate-200 px-2 py-1 text-slate-600 dark:bg-[#1c2b4d] dark:text-slate-300">D</span>
             <span class="rounded bg-[#8ea4ff] px-2 py-1 font-semibold text-slate-900">W</span>
-            <span class="rounded bg-[#1c2b4d] px-2 py-1 text-slate-300">M</span>
+            <span class="rounded bg-slate-200 px-2 py-1 text-slate-600 dark:bg-[#1c2b4d] dark:text-slate-300">M</span>
           </div>
       </div>
-        <div class="flex h-48 w-full items-center justify-center rounded-md border border-dashed border-[#2f4470] text-center text-xs font-semibold tracking-[0.16em] text-slate-400">
+        <div class="flex h-48 w-full items-center justify-center rounded-md border border-dashed border-slate-300 text-center text-xs font-semibold tracking-[0.16em] text-slate-500 dark:border-[#2f4470] dark:text-slate-400">
           WEEKLY ACTIVITY OVERVIEW<br/>Data visualization mockup
         </div>
       </section>
 
       <div class="mt-4 grid gap-3 lg:grid-cols-[1.6fr_0.8fr]">
-        <section class="rounded-lg border border-[#24365b] bg-[#101d3c] p-4">
+        <section class="rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-[#24365b] dark:bg-[#101d3c]">
           <div class="mb-3 flex items-center justify-between">
-            <h4 class="text-sm font-semibold text-slate-100">Deployment Log</h4>
+            <h4 class="text-sm font-semibold text-slate-900 dark:text-slate-100">Deployment Log</h4>
             <button class="text-xs font-semibold text-sky-300">View Full Log</button>
           </div>
-          <ul class="space-y-2 text-xs text-slate-300">
-            <li class="flex items-start justify-between rounded-md border border-[#273a63] bg-[#0e1a36] px-3 py-2"><span>12:43:01 Agent alpha-9 initialized skill NLP_PRO_V2</span><span class="text-slate-500">⋮</span></li>
-            <li class="flex items-start justify-between rounded-md border border-[#273a63] bg-[#0e1a36] px-3 py-2"><span>12:44:12 System core-svc reported timeout on shard 04-B</span><span class="text-slate-500">⋮</span></li>
-            <li class="flex items-start justify-between rounded-md border border-[#273a63] bg-[#0e1a36] px-3 py-2"><span>12:48:55 Batch optimization complete for 45 active instances</span><span class="text-slate-500">⋮</span></li>
+          <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300">
+            <li class="flex items-start justify-between rounded-md border border-slate-200 bg-white px-3 py-2 dark:border-[#273a63] dark:bg-[#0e1a36]"><span>12:43:01 Agent alpha-9 initialized skill NLP_PRO_V2</span><span class="text-slate-400 dark:text-slate-500">⋮</span></li>
+            <li class="flex items-start justify-between rounded-md border border-slate-200 bg-white px-3 py-2 dark:border-[#273a63] dark:bg-[#0e1a36]"><span>12:44:12 System core-svc reported timeout on shard 04-B</span><span class="text-slate-400 dark:text-slate-500">⋮</span></li>
+            <li class="flex items-start justify-between rounded-md border border-slate-200 bg-white px-3 py-2 dark:border-[#273a63] dark:bg-[#0e1a36]"><span>12:48:55 Batch optimization complete for 45 active instances</span><span class="text-slate-400 dark:text-slate-500">⋮</span></li>
           </ul>
         </section>
 
@@ -412,23 +417,23 @@ function renderUsers() {
   const tableRows = users
     .map(
       (u, index) => `
-      <tr class="border-b border-[#1f2c4e] text-slate-200 transition hover:bg-[#182443]">
+      <tr class="border-b border-slate-200 text-slate-700 transition hover:bg-slate-100 dark:border-[#1f2c4e] dark:text-slate-200 dark:hover:bg-[#182443]">
         <td class="px-4 py-3 font-medium">
           <div class="flex items-center gap-2">
-            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-sky-500/25 text-[11px] font-semibold text-sky-200">${u.nombre.split(" ").map((p) => p[0]).join("")}</span>
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-sky-100 text-[11px] font-semibold text-sky-700 dark:bg-sky-500/25 dark:text-sky-200">${u.nombre.split(" ").map((p) => p[0]).join("")}</span>
             ${u.nombre}
           </div>
         </td>
-        <td class="px-4 py-3 text-sm text-slate-300">${u.email}</td>
+        <td class="px-4 py-3 text-sm text-slate-600 dark:text-slate-300">${u.email}</td>
         <td class="px-4 py-3">
-          <span class="inline-flex rounded-md border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[11px] uppercase tracking-wider text-sky-200">${u.plan}</span>
+          <span class="inline-flex rounded-md border border-sky-300 bg-sky-50 px-2 py-0.5 text-[11px] uppercase tracking-wider text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-200">${u.plan}</span>
         </td>
         <td class="px-4 py-3">${statusBadge(u.estado)}</td>
         <td class="relative px-4 py-3 text-right">
-          <button data-dropdown-trigger="user-${u.id}" class="rounded-md border border-[#273862] bg-[#111b34] px-2.5 py-1 text-sm text-slate-200 hover:bg-[#1a2a4e]">&#8942;</button>
-          <div data-dropdown="user-${u.id}" class="absolute right-4 z-20 mt-2 hidden w-40 rounded-lg border border-[#2b3a62] bg-[#111b34] p-1 shadow-xl">
-            <button data-user-detail="${u.id}" class="block w-full rounded-md px-3 py-2 text-left text-sm text-slate-100 hover:bg-[#1a2a4e]">Ver detalle</button>
-            <button data-user-delete="${u.id}" class="block w-full rounded-md px-3 py-2 text-left text-sm text-rose-300 hover:bg-rose-900/30">Eliminar</button>
+          <button data-dropdown-trigger="user-${u.id}" class="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-sm text-slate-700 hover:bg-slate-100 dark:border-[#273862] dark:bg-[#111b34] dark:text-slate-200 dark:hover:bg-[#1a2a4e]">&#8942;</button>
+          <div data-dropdown="user-${u.id}" class="absolute right-4 z-20 mt-2 hidden w-40 rounded-lg border border-slate-200 bg-white p-1 shadow-xl dark:border-[#2b3a62] dark:bg-[#111b34]">
+            <button data-user-detail="${u.id}" class="block w-full rounded-md px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-[#1a2a4e]">Ver detalle</button>
+            <button data-user-delete="${u.id}" class="block w-full rounded-md px-3 py-2 text-left text-sm text-rose-600 hover:bg-rose-50 dark:text-rose-300 dark:hover:bg-rose-900/30">Eliminar</button>
           </div>
         </td>
       </tr>
@@ -437,35 +442,35 @@ function renderUsers() {
     .join("");
 
   document.getElementById("view-usuarios").innerHTML = `
-    <section class="overflow-hidden rounded-2xl border border-[#24365b] bg-[#0b1631] p-4 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.9)]">
+    <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.25)] dark:border-[#24365b] dark:bg-[#0b1631] dark:shadow-[0_20px_60px_-35px_rgba(15,23,42,0.9)]">
       <div class="mb-4 grid gap-3 md:grid-cols-4">
-        <article class="rounded-lg border border-[#24365b] bg-[#101d3c] p-3">
-          <p class="text-[11px] uppercase tracking-[0.18em] text-slate-400">Total Users</p>
-          <p class="mt-1 text-2xl font-semibold text-slate-100">${users.length}</p>
+        <article class="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-[#24365b] dark:bg-[#101d3c]">
+          <p class="text-[11px] uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">Total Users</p>
+          <p class="mt-1 text-2xl font-semibold text-slate-900 dark:text-slate-100">${users.length}</p>
         </article>
-        <article class="rounded-lg border border-[#24365b] bg-[#101d3c] p-3">
-          <p class="text-[11px] uppercase tracking-[0.18em] text-slate-400">Active Sessions</p>
-          <p class="mt-1 text-2xl font-semibold text-slate-100">${activeCount * 57}</p>
+        <article class="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-[#24365b] dark:bg-[#101d3c]">
+          <p class="text-[11px] uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">Active Sessions</p>
+          <p class="mt-1 text-2xl font-semibold text-slate-900 dark:text-slate-100">${activeCount * 57}</p>
         </article>
-        <article class="rounded-lg border border-[#24365b] bg-[#101d3c] p-3">
-          <p class="text-[11px] uppercase tracking-[0.18em] text-slate-400">Revenue (M)</p>
-          <p class="mt-1 text-2xl font-semibold text-slate-100">12.4k</p>
+        <article class="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-[#24365b] dark:bg-[#101d3c]">
+          <p class="text-[11px] uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">Revenue (M)</p>
+          <p class="mt-1 text-2xl font-semibold text-slate-900 dark:text-slate-100">12.4k</p>
         </article>
-        <article class="rounded-lg border border-[#24365b] bg-[#101d3c] p-3">
-          <p class="text-[11px] uppercase tracking-[0.18em] text-slate-400">Growth</p>
+        <article class="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-[#24365b] dark:bg-[#101d3c]">
+          <p class="text-[11px] uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">Growth</p>
           <p class="mt-1 text-2xl font-semibold text-emerald-400">+12.5%</p>
         </article>
       </div>
 
-      <div class="rounded-lg border border-[#24365b] bg-[#101b36]">
-        <div class="flex items-center justify-between border-b border-[#24365b] px-4 py-3">
-          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">User Directory</p>
-          <button class="rounded-md border border-sky-500/40 bg-sky-500/20 px-3 py-1.5 text-xs font-semibold text-sky-100">Add New User</button>
+      <div class="rounded-lg border border-slate-200 bg-white dark:border-[#24365b] dark:bg-[#101b36]">
+        <div class="flex items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-[#24365b]">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">User Directory</p>
+          <button class="rounded-md border border-sky-300 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-700 dark:border-sky-500/40 dark:bg-sky-500/20 dark:text-sky-100">Add New User</button>
         </div>
 
         <div class="overflow-x-auto">
           <table class="min-w-full text-sm">
-            <thead class="text-left text-xs uppercase tracking-wider text-slate-400">
+            <thead class="text-left text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
               <tr>
                 <th class="px-4 py-3">Nombre</th>
                 <th class="px-4 py-3">Email</th>
@@ -478,7 +483,7 @@ function renderUsers() {
           </table>
         </div>
 
-        <div class="flex items-center justify-between border-t border-[#24365b] px-4 py-3 text-xs text-slate-400">
+        <div class="flex items-center justify-between border-t border-slate-200 px-4 py-3 text-xs text-slate-500 dark:border-[#24365b] dark:text-slate-400">
           <span>Showing 1 of ${users.length} users</span>
           <div class="flex items-center gap-1">
             <button class="rounded border border-[#2b3a62] px-2 py-1">Prev</button>
@@ -496,30 +501,30 @@ function renderAgents() {
   const cards = agents
     .map(
       (a) => `
-      <article class="rounded-lg border border-[#24365b] bg-[#101d3c] p-4 transition hover:border-[#365088]">
+      <article class="rounded-lg border border-slate-200 bg-slate-50 p-4 transition hover:border-slate-300 dark:border-[#24365b] dark:bg-[#101d3c] dark:hover:border-[#365088]">
         <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
           <div class="min-w-0 flex-1">
             <div class="mb-2 flex items-center gap-2">
-              <h4 class="truncate text-base font-semibold text-slate-100">${a.nombre}</h4>
+              <h4 class="truncate text-base font-semibold text-slate-900 dark:text-slate-100">${a.nombre}</h4>
               ${statusBadge(a.estado)}
             </div>
-            <p class="text-sm text-slate-300">Propietario: ${a.propietario}</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Propietario: ${a.propietario}</p>
           </div>
           <div class="relative ml-auto flex items-center gap-2">
-            <button data-agent-toggle="${a.id}" class="rounded-md border border-[#2b3d65] bg-[#0e1a36] px-3 py-1.5 text-sm text-slate-200 hover:bg-[#1a2a4e]">Ver skills</button>
-            <button data-dropdown-trigger="agent-${a.id}" class="rounded-md border border-[#2b3d65] bg-[#0e1a36] px-3 py-1.5 text-sm text-slate-200 hover:bg-[#1a2a4e]">&#8942;</button>
-            <div data-dropdown="agent-${a.id}" class="absolute right-0 top-10 z-20 hidden w-44 rounded-lg border border-[#2b3d65] bg-[#111b34] p-1 shadow-xl">
-              <button data-agent-config="${a.id}" class="block w-full rounded-md px-3 py-2 text-left text-sm text-slate-100 hover:bg-[#1a2a4e]">Configurar</button>
-              <button data-agent-delete="${a.id}" class="block w-full rounded-md px-3 py-2 text-left text-sm text-rose-300 hover:bg-rose-900/30">Eliminar</button>
+            <button data-agent-toggle="${a.id}" class="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100 dark:border-[#2b3d65] dark:bg-[#0e1a36] dark:text-slate-200 dark:hover:bg-[#1a2a4e]">Ver skills</button>
+            <button data-dropdown-trigger="agent-${a.id}" class="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100 dark:border-[#2b3d65] dark:bg-[#0e1a36] dark:text-slate-200 dark:hover:bg-[#1a2a4e]">&#8942;</button>
+            <div data-dropdown="agent-${a.id}" class="absolute right-0 top-10 z-20 hidden w-44 rounded-lg border border-slate-200 bg-white p-1 shadow-xl dark:border-[#2b3d65] dark:bg-[#111b34]">
+              <button data-agent-config="${a.id}" class="block w-full rounded-md px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-[#1a2a4e]">Configurar</button>
+              <button data-agent-delete="${a.id}" class="block w-full rounded-md px-3 py-2 text-left text-sm text-rose-600 hover:bg-rose-50 dark:text-rose-300 dark:hover:bg-rose-900/30">Eliminar</button>
             </div>
           </div>
         </div>
         <div data-agent-skills="${a.id}" class="max-h-0 overflow-hidden opacity-0 transition-all duration-300">
-          <div class="mt-3 flex flex-wrap gap-2 border-t border-[#2a3c62] pt-3">
+          <div class="mt-3 flex flex-wrap gap-2 border-t border-slate-200 pt-3 dark:border-[#2a3c62]">
             ${a.skills
               .map(
                 (s) =>
-                  `<span class="rounded-full border border-[#30446f] bg-[#0d1933] px-3 py-1 text-xs font-medium text-slate-200">${s}</span>`,
+                  `<span class="rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-medium text-slate-700 dark:border-[#30446f] dark:bg-[#0d1933] dark:text-slate-200">${s}</span>`,
               )
               .join("")}
           </div>
@@ -530,10 +535,10 @@ function renderAgents() {
     .join("");
 
   document.getElementById("view-agentes").innerHTML = `
-    <section class="overflow-hidden rounded-2xl border border-[#24365b] bg-[#0b1631] p-4 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.9)]">
-      <div class="mb-4 border-b border-[#22345a] pb-3">
-        <h3 class="text-xl font-semibold text-slate-100">Agent Management</h3>
-        <p class="mt-1 text-xs text-slate-400">Configura estado, skills activas y comportamiento operativo por agente.</p>
+    <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.25)] dark:border-[#24365b] dark:bg-[#0b1631] dark:shadow-[0_20px_60px_-35px_rgba(15,23,42,0.9)]">
+      <div class="mb-4 border-b border-slate-200 pb-3 dark:border-[#22345a]">
+        <h3 class="text-xl font-semibold text-slate-900 dark:text-slate-100">Agent Management</h3>
+        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Configura estado, skills activas y comportamiento operativo por agente.</p>
       </div>
       <div class="space-y-3">${cards}</div>
     </section>
@@ -544,23 +549,23 @@ function renderSkills() {
   const cards = skills
     .map(
       (s) => `
-      <article class="rounded-lg border border-[#24365b] bg-[#101d3c] p-4 transition hover:border-[#365088]">
+      <article class="rounded-lg border border-slate-200 bg-slate-50 p-4 transition hover:border-slate-300 dark:border-[#24365b] dark:bg-[#101d3c] dark:hover:border-[#365088]">
         <div class="mb-3 flex items-start justify-between gap-2">
           <div>
-            <h4 class="text-base font-semibold text-slate-100">${s.nombre}</h4>
-            <p class="mt-1 text-sm text-slate-300">${s.descripcion}</p>
+            <h4 class="text-base font-semibold text-slate-900 dark:text-slate-100">${s.nombre}</h4>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">${s.descripcion}</p>
           </div>
           <div class="relative">
-            <button data-dropdown-trigger="skill-${s.id}" class="rounded-md border border-[#2b3d65] bg-[#0e1a36] px-3 py-1 text-sm text-slate-200 hover:bg-[#1a2a4e]">&#8942;</button>
-            <div data-dropdown="skill-${s.id}" class="absolute right-0 z-20 mt-2 hidden w-40 rounded-lg border border-[#2b3d65] bg-[#111b34] p-1 shadow-xl">
-              <button data-skill-detail="${s.id}" class="block w-full rounded-md px-3 py-2 text-left text-sm text-slate-100 hover:bg-[#1a2a4e]">Ver detalle</button>
-              <button data-skill-delete="${s.id}" class="block w-full rounded-md px-3 py-2 text-left text-sm text-rose-300 hover:bg-rose-900/30">Eliminar</button>
+            <button data-dropdown-trigger="skill-${s.id}" class="rounded-md border border-slate-300 bg-white px-3 py-1 text-sm text-slate-700 hover:bg-slate-100 dark:border-[#2b3d65] dark:bg-[#0e1a36] dark:text-slate-200 dark:hover:bg-[#1a2a4e]">&#8942;</button>
+            <div data-dropdown="skill-${s.id}" class="absolute right-0 z-20 mt-2 hidden w-40 rounded-lg border border-slate-200 bg-white p-1 shadow-xl dark:border-[#2b3d65] dark:bg-[#111b34]">
+              <button data-skill-detail="${s.id}" class="block w-full rounded-md px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-[#1a2a4e]">Ver detalle</button>
+              <button data-skill-delete="${s.id}" class="block w-full rounded-md px-3 py-2 text-left text-sm text-rose-600 hover:bg-rose-50 dark:text-rose-300 dark:hover:bg-rose-900/30">Eliminar</button>
             </div>
           </div>
         </div>
         <div class="flex items-center justify-between gap-2 pt-1">
-          <span class="inline-flex rounded-full border border-sky-400/40 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-200">${s.adopcion} agentes</span>
-          <span class="text-[10px] uppercase tracking-[0.14em] text-slate-500">Skill module</span>
+          <span class="inline-flex rounded-full border border-sky-300 bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700 dark:border-sky-400/40 dark:bg-sky-500/10 dark:text-sky-200">${s.adopcion} agentes</span>
+          <span class="text-[10px] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-500">Skill module</span>
         </div>
       </article>
     `,
@@ -568,12 +573,12 @@ function renderSkills() {
     .join("");
 
   document.getElementById("view-skills").innerHTML = `
-    <section class="overflow-hidden rounded-2xl border border-[#24365b] bg-[#0b1631] p-4 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.9)]">
-      <div class="mb-4 border-b border-[#22345a] pb-3">
-        <h3 class="text-xl font-semibold text-slate-100">Skills Catalog</h3>
-        <p class="mt-1 text-xs text-slate-400">Administra capacidades reutilizables para estandarizar tareas y resultados entre agentes.</p>
+    <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.25)] dark:border-[#24365b] dark:bg-[#0b1631] dark:shadow-[0_20px_60px_-35px_rgba(15,23,42,0.9)]">
+      <div class="mb-4 border-b border-slate-200 pb-3 dark:border-[#22345a]">
+        <h3 class="text-xl font-semibold text-slate-900 dark:text-slate-100">Skills Catalog</h3>
+        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Administra capacidades reutilizables para estandarizar tareas y resultados entre agentes.</p>
       </div>
-      <section class="mb-4 rounded-lg border border-sky-500/30 bg-sky-500/10 p-4 text-sm text-sky-100">
+      <section class="mb-4 rounded-lg border border-sky-300 bg-sky-50 p-4 text-sm text-sky-900 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-100">
         Una skill en AgentHub es una capacidad reutilizable que amplifica lo que puede hacer un agente en un flujo de negocio.
       </section>
       <div class="grid gap-4 md:grid-cols-2">${cards}</div>
@@ -586,16 +591,16 @@ function renderContracts() {
     .map((c) => {
       const total = c.skills.reduce((acc, sk) => acc + sk.precio, 0);
       return `
-      <tr class="border-b border-[#1f2c4e] text-slate-200 hover:bg-[#182443]">
+      <tr class="border-b border-slate-200 text-slate-700 hover:bg-slate-100 dark:border-[#1f2c4e] dark:text-slate-200 dark:hover:bg-[#182443]">
         <td class="px-4 py-3 font-medium">${c.cliente}</td>
         <td class="px-4 py-3">${c.agente}</td>
-        <td class="px-4 py-3"><span class="rounded-md border border-sky-500/35 bg-sky-500/10 px-2 py-0.5 text-[11px] text-sky-200">${c.skills.length} skills</span></td>
-        <td class="px-4 py-3 text-sm text-slate-300">${c.fechas}</td>
-        <td class="px-4 py-3 font-semibold text-slate-100">${currency(total)}</td>
+        <td class="px-4 py-3"><span class="rounded-md border border-sky-300 bg-sky-50 px-2 py-0.5 text-[11px] text-sky-700 dark:border-sky-500/35 dark:bg-sky-500/10 dark:text-sky-200">${c.skills.length} skills</span></td>
+        <td class="px-4 py-3 text-sm text-slate-600 dark:text-slate-300">${c.fechas}</td>
+        <td class="px-4 py-3 font-semibold text-slate-900 dark:text-slate-100">${currency(total)}</td>
         <td class="relative px-4 py-3 text-right">
-          <button data-dropdown-trigger="contract-${c.id}" class="rounded-md border border-[#2b3d65] bg-[#0e1a36] px-3 py-1 text-sm text-slate-200 hover:bg-[#1a2a4e]">&#8942;</button>
-          <div data-dropdown="contract-${c.id}" class="absolute right-4 z-20 mt-2 hidden w-40 rounded-lg border border-[#2b3d65] bg-[#111b34] p-1 shadow-xl">
-            <button data-contract-detail="${c.id}" class="block w-full rounded-md px-3 py-2 text-left text-sm text-slate-100 hover:bg-[#1a2a4e]">Ver detalle</button>
+          <button data-dropdown-trigger="contract-${c.id}" class="rounded-md border border-slate-300 bg-white px-3 py-1 text-sm text-slate-700 hover:bg-slate-100 dark:border-[#2b3d65] dark:bg-[#0e1a36] dark:text-slate-200 dark:hover:bg-[#1a2a4e]">&#8942;</button>
+          <div data-dropdown="contract-${c.id}" class="absolute right-4 z-20 mt-2 hidden w-40 rounded-lg border border-slate-200 bg-white p-1 shadow-xl dark:border-[#2b3d65] dark:bg-[#111b34]">
+            <button data-contract-detail="${c.id}" class="block w-full rounded-md px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-[#1a2a4e]">Ver detalle</button>
           </div>
         </td>
       </tr>
@@ -604,14 +609,14 @@ function renderContracts() {
     .join("");
 
   document.getElementById("view-contratos").innerHTML = `
-    <section class="overflow-hidden rounded-2xl border border-[#24365b] bg-[#0b1631] p-4 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.9)]">
-      <div class="mb-4 border-b border-[#22345a] pb-3">
-        <h3 class="text-xl font-semibold text-slate-100">Agent Contracts</h3>
-        <p class="mt-1 text-xs text-slate-400">Seguimiento de contratos activos y pasados con desglose por skill.</p>
+    <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.25)] dark:border-[#24365b] dark:bg-[#0b1631] dark:shadow-[0_20px_60px_-35px_rgba(15,23,42,0.9)]">
+      <div class="mb-4 border-b border-slate-200 pb-3 dark:border-[#22345a]">
+        <h3 class="text-xl font-semibold text-slate-900 dark:text-slate-100">Agent Contracts</h3>
+        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Seguimiento de contratos activos y pasados con desglose por skill.</p>
       </div>
-      <div class="overflow-x-auto rounded-lg border border-[#24365b] bg-[#101b36]">
+      <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white dark:border-[#24365b] dark:bg-[#101b36]">
         <table class="min-w-full text-sm">
-          <thead class="text-left text-xs uppercase tracking-wider text-slate-400">
+          <thead class="text-left text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
             <tr>
               <th class="px-4 py-3">Cliente</th>
               <th class="px-4 py-3">Agente alquilado</th>
@@ -632,17 +637,17 @@ function renderErrors() {
   const rows = errors
     .map(
       (e) => `
-      <tr class="border-b border-[#1f2c4e] ${e.resuelto ? "opacity-45" : ""}">
-        <td class="px-4 py-3 text-sm text-slate-300">${e.timestamp}</td>
-        <td class="px-4 py-3 font-medium text-slate-100 ${e.resuelto ? "line-through" : ""}">${e.agente}</td>
+      <tr class="border-b border-slate-200 dark:border-[#1f2c4e] ${e.resuelto ? "opacity-45" : ""}">
+        <td class="px-4 py-3 text-sm text-slate-600 dark:text-slate-300">${e.timestamp}</td>
+        <td class="px-4 py-3 font-medium text-slate-900 dark:text-slate-100 ${e.resuelto ? "line-through" : ""}">${e.agente}</td>
         <td class="px-4 py-3">${statusBadge(e.tipo)}</td>
-        <td class="px-4 py-3 text-sm text-slate-300">${e.descripcion}</td>
+        <td class="px-4 py-3 text-sm text-slate-600 dark:text-slate-300">${e.descripcion}</td>
         <td class="px-4 py-3">${statusBadge(e.severidad)} ${e.resuelto ? statusBadge("resuelto") : ""}</td>
         <td class="relative px-4 py-3 text-right">
-          <button data-dropdown-trigger="error-${e.id}" class="rounded-md border border-[#2b3d65] bg-[#0e1a36] px-3 py-1 text-sm text-slate-200 hover:bg-[#1a2a4e]">&#8942;</button>
-          <div data-dropdown="error-${e.id}" class="absolute right-4 z-20 mt-2 hidden w-44 rounded-lg border border-[#2b3d65] bg-[#111b34] p-1 shadow-xl">
-            <button data-error-detail="${e.id}" class="block w-full rounded-md px-3 py-2 text-left text-sm text-slate-100 hover:bg-[#1a2a4e]">Ver detalle</button>
-            <button data-error-resolve="${e.id}" class="block w-full rounded-md px-3 py-2 text-left text-sm text-emerald-300 hover:bg-emerald-900/20">Marcar como resuelto</button>
+          <button data-dropdown-trigger="error-${e.id}" class="rounded-md border border-slate-300 bg-white px-3 py-1 text-sm text-slate-700 hover:bg-slate-100 dark:border-[#2b3d65] dark:bg-[#0e1a36] dark:text-slate-200 dark:hover:bg-[#1a2a4e]">&#8942;</button>
+          <div data-dropdown="error-${e.id}" class="absolute right-4 z-20 mt-2 hidden w-44 rounded-lg border border-slate-200 bg-white p-1 shadow-xl dark:border-[#2b3d65] dark:bg-[#111b34]">
+            <button data-error-detail="${e.id}" class="block w-full rounded-md px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-[#1a2a4e]">Ver detalle</button>
+            <button data-error-resolve="${e.id}" class="block w-full rounded-md px-3 py-2 text-left text-sm text-emerald-600 hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-emerald-900/20">Marcar como resuelto</button>
           </div>
         </td>
       </tr>
@@ -651,14 +656,14 @@ function renderErrors() {
     .join("");
 
   document.getElementById("view-errores").innerHTML = `
-    <section class="overflow-hidden rounded-2xl border border-[#24365b] bg-[#0b1631] p-4 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.9)]">
-      <div class="mb-4 border-b border-[#22345a] pb-3">
-        <h3 class="text-xl font-semibold text-slate-100">Error Log</h3>
-        <p class="mt-1 text-xs text-slate-400">Monitorea severidad, trazas y estado de resolucion de incidentes.</p>
+    <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.25)] dark:border-[#24365b] dark:bg-[#0b1631] dark:shadow-[0_20px_60px_-35px_rgba(15,23,42,0.9)]">
+      <div class="mb-4 border-b border-slate-200 pb-3 dark:border-[#22345a]">
+        <h3 class="text-xl font-semibold text-slate-900 dark:text-slate-100">Error Log</h3>
+        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Monitorea severidad, trazas y estado de resolucion de incidentes.</p>
       </div>
-      <div class="overflow-x-auto rounded-lg border border-[#24365b] bg-[#101b36]">
+      <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white dark:border-[#24365b] dark:bg-[#101b36]">
         <table class="min-w-full text-sm">
-          <thead class="text-left text-xs uppercase tracking-wider text-slate-400">
+          <thead class="text-left text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
             <tr>
               <th class="px-4 py-3">Timestamp</th>
               <th class="px-4 py-3">Agente</th>
@@ -707,18 +712,24 @@ function closeSidebar() {
 
 function applyStoredTheme() {
   const stored = localStorage.getItem("agenthub-theme");
-  if (stored === "dark") {
-    html.classList.add("dark");
-  } else if (stored === "light") {
+  if (stored === "light") {
     html.classList.remove("dark");
   } else {
+    // Base oscura por defecto si no hay preferencia guardada.
     html.classList.add("dark");
   }
+  updateThemeButtonLabel();
 }
 
 function toggleTheme() {
   html.classList.toggle("dark");
   localStorage.setItem("agenthub-theme", html.classList.contains("dark") ? "dark" : "light");
+  updateThemeButtonLabel();
+  renderSidebarButtons();
+}
+
+function updateThemeButtonLabel() {
+  themeToggle.textContent = html.classList.contains("dark") ? "Cambiar a claro" : "Cambiar a oscuro";
 }
 
 document.addEventListener("click", (event) => {
