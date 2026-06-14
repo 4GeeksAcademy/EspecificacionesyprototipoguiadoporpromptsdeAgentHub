@@ -347,8 +347,8 @@ function renderDashboard() {
   const cards = [
     { label: "Ingresos totales", value: currency(45230), accent: "text-emerald-300", chip: "bg-emerald-500/15", icon: "●", delta: "+12.4%" },
     { label: "Perdidas por descuentos", value: currency(2100), accent: "text-rose-300", chip: "bg-rose-500/15", icon: "●", delta: "-2.1%" },
-    { label: "Agentes activos", value: String(activeAgents * 240), accent: "text-sky-300", chip: "bg-sky-500/15", icon: "●", delta: "LIVE" },
-    { label: "Agentes fallando", value: String(failingAgents * 6), accent: "text-amber-300", chip: "bg-amber-500/15", icon: "●", delta: "ACTION REQ" },
+    { label: "Agentes activos", value: String(activeAgents), accent: "text-sky-300", chip: "bg-sky-500/15", icon: "●", delta: "LIVE" },
+    { label: "Agentes fallando", value: String(failingAgents), accent: "text-amber-300", chip: "bg-amber-500/15", icon: "●", delta: "ACTION REQ" },
   ];
 
   document.getElementById("view-dashboard").innerHTML = `
